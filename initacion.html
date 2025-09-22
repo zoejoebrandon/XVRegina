@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis XV Años - Regina Campos Reyes</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+        /* Estilos personalizados y fuentes */
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: #FEF2F2; /* Fondo Rojo Muy Claro */
+            color: #374151; /* Texto Gris Oscuro */
+            overflow-x: hidden; 
+        }
+        h1, h2, h3, .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+        .font-body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-bg {
+            background-size: cover;
+            background-position: center;
+        }
+        /* Animación de entrada */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Acentos de color primario (Rojo) */
+        .text-primary {
+            color: #DC2626;
+        }
+        .bg-primary {
+            background-color: #DC2626;
+        }
+        .btn-primary {
+             background-color: #DC2626;
+             color: #ffffff;
+             transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #B91C1C;
+            transform: scale(1.05);
+        }
+        .btn-outline {
+            border: 1px solid #DC2626;
+            color: #DC2626;
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            background-color: #DC2626;
+            color: white;
+        }
+
+        /* --- ESTILOS PARA LA ANIMACIÓN DEL SOBRE --- */
+        #envelope-container {
+            perspective: 1200px;
+            transition: opacity 0.5s ease-in-out 1s;
+        }
+        #envelope-container.open {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .envelope-door {
+            transition: transform 1s ease-in-out;
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        #envelope-container.open #envelope-left {
+            transform: rotateY(-160deg);
+        }
+        #envelope-container.open #envelope-right {
+            transform: rotateY(160deg);
+        }
+        #envelope-container.open #envelope-seal {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        #envelope-seal {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        
+        #invitation-content {
+            opacity: 0;
+            transition: opacity 1s ease-in-out 0.8s;
+        }
+        #invitation-content.visible {
+            opacity: 1;
+        }
+        
+        /* --- ESTILOS PARA DECORACIONES --- */
+        .decorated-title-events {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .decorated-title-events h3 {
+             font-family: 'Cormorant Garamond', serif;
+             font-size: 1.5rem;
+             font-style: italic;
+             color: #991B1B;
+        }
+        .decorated-title-events::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 1px;
+            background-color: #F87171;
+        }
+        .decorated-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .decorated-title::before, .decorated-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 1px;
+            background-color: #F87171;
+        }
+        .card {
+            background-color: rgba(254, 226, 226, 0.9); /* Tono rojo claro */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <!-- ENVELOPE ANIMATION -->
+    <div id="envelope-container" class="fixed top-0 left-0 w-full h-screen bg-[#FEF2F2] z-50 flex items-center justify-center cursor-pointer p-4">
+        <div class="relative w-[350px] h-[230px] md:w-[500px] md:h-[330px]">
+            <!-- Inner card content -->
+            <div class="absolute inset-0 bg-white rounded-lg shadow-inner flex flex-col items-center justify-center text-center p-4">
+                 <h2 class="font-script text-3xl md:text-4xl text-primary">Una invitación para ti</h2>
+                 <p class="mt-2 font-semibold font-body text-gray-700">Regina Campos Reyes</p>
+                 <p class="mt-8 text-sm font-bold font-body animate-pulse text-gray-600">Haz clic en el sello para abrir</p>
+            </div>
+            <!-- Left Door -->
+            <div id="envelope-left" class="envelope-door absolute top-0 left-0 w-1/2 h-full bg-rose-900 rounded-l-lg" style="transform-origin: left;"></div>
+            <!-- Right Door -->
+            <div id="envelope-right" class="envelope-door absolute top-0 right-0 w-1/2 h-full bg-rose-900 rounded-r-lg" style="transform-origin: right;"></div>
+            <!-- Seal -->
+            <div id="envelope-seal" class="absolute inset-0 flex items-center justify-center z-20">
+                <div class="w-16 h-16 md:w-20 md:h-20 bg-red-600 rounded-full flex items-center justify-center shadow-lg border-2 border-amber-300">
+                    <span class="font-script text-amber-300 text-4xl">R</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contenido principal de la invitación -->
+    <div id="invitation-content" class="relative">
+        
+        <!-- Canvas para la animación de pétalos -->
+        <canvas id="petals-canvas" class="fixed top-0 left-0 w-full h-full z-0 pointer-events-none"></canvas>
+
+        <!-- Reproductor de Audio -->
+        <audio id="background-music" loop src="https://audio.jukehost.co.uk/YnM0ZU1ebNEULchd0FQ5abNnpdPZd6te"></audio>
+        
+        <!-- Botón de Música -->
+        <button id="music-toggle" class="fixed bottom-5 right-5 z-50 bg-primary text-white p-3 rounded-full shadow-lg transition-transform hover:scale-110">
+            <!-- El ícono se cargará con JS -->
+        </button>
+
+        <!-- SECCIÓN 1: BIENVENIDA -->
+        <section class="relative z-10 text-center py-16 md:py-24">
+            <h1 id="header-name" class="text-7xl md:text-9xl font-bold tracking-wider text-primary"></h1>
+            <p class="mt-4 text-2xl md:text-3xl font-light text-gray-600">Mis XV Años</p>
+            <p id="header-date" class="mt-2 text-md md:text-lg uppercase tracking-widest font-body text-gray-500"></p>
+        </section>
+
+        <!-- FOTO DE PORTADA -->
+        <section class="relative z-10 h-[60vh] w-full bg-cover bg-center" 
+                style="background-image: url('https://i.postimg.cc/PJJkGrYj/Imagen-de-Whats-App-2025-09-11-a-las-18-12-44-7fd684f7.jpg');">
+        </section>
+
+
+        <main class="relative z-10 max-w-4xl mx-auto px-6 py-12 md:py-20 space-y-16">
+            
+            <!-- SECCIÓN 2: CONTADOR -->
+            <section id="contador" class="text-center p-8 md:p-12 rounded-lg shadow-lg card fade-in-up">
+                <h2 class="text-5xl md:text-6xl text-primary mb-4 decorated-title">La cuenta regresiva</h2>
+                <p id="event-full-date" class="text-lg md:text-xl font-light mb-8 font-body"></p>
+                <div id="countdown-timer" class="flex justify-center space-x-4 md:space-x-8 text-center mt-8 font-body">
+                    <div><span id="days" class="text-4xl md:text-6xl font-bold">00</span><br><span class="text-sm uppercase">Días</span></div>
+                    <div><span id="hours" class="text-4xl md:text-6xl font-bold">00</span><br><span class="text-sm uppercase">Horas</span></div>
+                    <div><span id="minutes" class="text-4xl md:text-6xl font-bold">00</span><br><span class="text-sm uppercase">Minutos</span></div>
+                    <div><span id="seconds" class="text-4xl md:text-6xl font-bold">00</span><br><span class="text-sm uppercase">Segundos</span></div>
+                </div>
+                <a id="main-calendar-link" href="#" target="_blank" class="font-body inline-flex items-center justify-center gap-2 btn-primary font-bold px-6 py-3 rounded-full text-lg mt-10">
+                    <i data-feather="calendar" class="w-5 h-5"></i>
+                    <span>Agendar Evento</span>
+                </a>
+            </section>
+
+            <!-- SECCIÓN 3: MENSAJE -->
+            <section id="mensaje" class="relative text-center p-8 md:p-12 rounded-lg shadow-lg card fade-in-up">
+                <p id="welcome-message" class="text-xl md:text-2xl leading-relaxed italic"></p>
+            </section>
+
+            <!-- SECCIÓN 4: PADRES Y PADRINOS -->
+            <section id="familia" class="p-8 md:p-12 rounded-lg shadow-lg card fade-in-up text-center">
+                 <div class="flex flex-col md:flex-row justify-center gap-12">
+                     <div>
+                         <h3 class="text-3xl font-script text-primary mb-2">Mis Padres</h3>
+                         <p id="parents" class="text-xl leading-relaxed"></p>
+                     </div>
+                     <div>
+                         <h3 class="text-3xl font-script text-primary mb-2">Mis Padrinos</h3>
+                         <p id="godparents" class="text-xl leading-relaxed"></p>
+                     </div>
+                 </div>
+            </section>
+
+            <!-- SECCIÓN 5: DETALLES DE LOS EVENTOS -->
+            <section id="eventos" class="fade-in-up">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 relative z-10">
+                    <!-- Tarjeta Ceremonia -->
+                    <div class="text-center bg-white p-8 rounded-lg shadow-lg border border-gray-200 flex flex-col items-center">
+                        <div class="decorated-title-events"><h3>Ceremonia</h3></div>
+                        <svg class="h-16 w-16 text-primary mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                          <path d="M12 6.5l8 4.5v9H4v-9l8-4.5z" />
+                          <path d="M12 6.5V2m-1.5 1.5h3" />
+                          <path d="M10 11h4v10h-4z" />
+                          <path d="M5 13.5h1m12 0h1" />
+                        </svg>
+                        <div class="flex-grow">
+                            <p id="ceremony-place" class="font-bold text-lg"></p>
+                            <p id="ceremony-time" class="mb-4 font-body"></p>
+                        </div>
+                        <div class="mt-auto">
+                            <a id="ceremony-map-link" href="#" target="_blank" class="font-body inline-flex items-center justify-center gap-2 btn-outline font-semibold px-6 py-2 rounded-full text-sm">
+                                <span>VER UBICACIÓN</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Tarjeta Recepción -->
+                    <div class="text-center bg-white p-8 rounded-lg shadow-lg border border-gray-200 flex flex-col items-center">
+                        <div class="decorated-title-events"><h3>Recepción</h3></div>
+                        <i data-feather="music" class="mx-auto h-12 w-12 text-primary mb-4" style="width: 4rem; height: 4rem;"></i>
+                        <div class="flex-grow">
+                            <p id="reception-place" class="font-bold text-lg"></p>
+                            <p id="reception-time" class="mb-4 font-body"></p>
+                        </div>
+                         <div class="mt-auto">
+                            <a id="reception-map-link" href="#" target="_blank" class="font-body inline-flex items-center justify-center gap-2 btn-outline font-semibold px-6 py-2 rounded-full text-sm">
+                                <span>VER UBICACIÓN</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 6: GALERÍA DE FOTOS -->
+            <section id="galeria" class="p-8 md:p-12 rounded-lg shadow-lg card fade-in-up">
+                <h2 class="text-5xl font-script text-primary text-center mb-8 decorated-title">Momentos Especiales</h2>
+                <div id="photo-gallery-container" class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                    <!-- Las imágenes se insertarán aquí dinámicamente -->
+                </div>
+            </section>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- SECCIÓN 7: CÓDIGO DE VESTIMENTA -->
+                <section id="vestimenta" class="p-4 md:p-6 rounded-lg shadow-lg card fade-in-up text-center">
+                    <img src="https://i.postimg.cc/WpnLNpvv/Imagen-de-Whats-App-2025-09-14-a-las-19-43-26-fee612b6.jpg" alt="Código de Vestimenta" class="w-full h-auto object-contain rounded-lg">
+                    <div class="mt-6">
+                        <p class="text-sm text-gray-700 mb-3 font-body">Sugerencia de colores:</p>
+                        <div class="flex justify-center items-center space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-slate-700 border-2 border-white" title="Azul Marino"></div>
+                            <div class="w-8 h-8 rounded-full bg-emerald-800 border-2 border-white" title="Verde Oscuro"></div>
+                            <div class="w-8 h-8 rounded-full bg-gray-700 border-2 border-white" title="Gris/Negro"></div>
+                            <div class="w-8 h-8 rounded-full bg-indigo-800 border-2 border-white" title="Morado"></div>
+                            <div class="w-8 h-8 rounded-full bg-pink-400 border-2 border-white" title="Rosa"></div>
+                            <!-- Colores Bloqueados -->
+                            <div class="relative w-8 h-8">
+                                <div class="w-full h-full rounded-full bg-red-600 border-2 border-white"></div>
+                                <svg class="absolute top-0 left-0 w-full h-full text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                                    <line x1="4" y1="20" x2="20" y2="4"></line>
+                                </svg>
+                            </div>
+                             <div class="relative w-8 h-8">
+                                <div class="w-full h-full rounded-full bg-rose-900 border-2 border-white"></div>
+                                <svg class="absolute top-0 left-0 w-full h-full text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                                    <line x1="4" y1="20" x2="20" y2="4"></line>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            
+                <!-- SECCIÓN 8: MESA DE REGALOS -->
+                <section id="regalo" class="text-center p-8 md:p-12 rounded-lg shadow-lg card fade-in-up">
+                    <i data-feather="gift" class="mx-auto h-12 w-12 text-primary mb-4"></i>
+                    <h3 class="text-3xl font-script text-primary mb-2">Regalo</h3>
+                    <p id="gift-message" class="text-lg"></p>
+                </section>
+            </div>
+            
+            <!-- SECCIÓN 9: CONFIRMACIÓN DE ASISTENCIA (RSVP) -->
+            <section id="rsvp" class="text-center p-8 md:p-12 rounded-lg shadow-lg card fade-in-up">
+                <h2 class="text-5xl font-script text-primary mb-4 decorated-title">Confirma tu Asistencia</h2>
+                <p class="mb-2 font-body">Agradezco tu confirmación antes del:</p>
+                <p id="rsvp-deadline" class="font-bold text-lg mb-6 font-body"></p>
+                <a id="rsvp-link" href="#" target="_blank" class="font-body inline-block btn-primary text-lg font-bold px-10 py-3 rounded-full">Confirmar Asistencia</a>
+            </section>
+
+        </main>
+
+        <footer class="relative z-10 text-center py-8 text-gray-500">
+            <p id="footer-name" class="text-2xl font-script text-primary"></p>
+            <p class="text-sm mt-2 font-body">© <span id="year"></span> | Creado con ❤️</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            /* ================================================================
+            ||                                                            ||
+            ||         SECCIÓN DE CONFIGURACIÓN DE DATOS DE LOS XV         ||
+            ||   Modifica los valores aquí para personalizar tu invitación.  ||
+            ||                                                            ||
+            ================================================================
+            */
+            const xvData = {
+                quinceaneraName: "Regina Campos Reyes",
+                
+                xvDate: "Dec 13, 2025 17:00:00", 
+                
+                welcomeMessage: "Hay momentos en la vida que son especiales por sí solos, pero compartirlos con las personas que amas los convierte en momentos inolvidables. Te invito a celebrar conmigo mis XV Años.",
+                
+                parents: "Alberto Campos Mondragón<br>Erika Reyes Carmona",
+                godparents: "Enrique Salas Carrillo<br>Michel Reyes Carmona",
+                
+                ceremony: {
+                    date: "SÁBADO 13 DE DICIEMBRE, 2025",
+                    time: "17:00 HRS",
+                    dateTime: "2025-12-13T17:00:00",
+                    durationHours: 1,
+                    place: "Parroquía Dulce Nombre De Maria",
+                    address: "Nevado de Toluca 1, Ricardo Flores Magon, 53820 Naucalpan de Juárez, Méx.",
+                    mapLink: "https://maps.app.goo.gl/K8XwmDEA87vSqskZ6" 
+                },
+                
+                reception: {
+                    date: "SÁBADO 13 DE DICIEMBRE, 2025",
+                    time: "18:00 HRS",
+                    dateTime: "2025-12-13T18:00:00",
+                    durationHours: 5,
+                    place: "Salón de Fiestas El Jardín",
+                    address: "C. Manzana 015, Montón Cuarteles, 52779 Huixquilucan Edo. De Mex.",
+                    mapLink: "https://maps.app.goo.gl/gJsMWL3C92e7kCsx8"
+                },
+
+                photoGallery: [
+                    "https://i.postimg.cc/fLNpspqy/Imagen-de-Whats-App-2025-09-14-a-las-19-25-24-23e6d511.jpg",
+                    "https://i.postimg.cc/L6YTyvvb/Imagen-de-Whats-App-2025-09-14-a-las-20-02-04-eee8febc.jpg",
+                    "https://i.postimg.cc/XYqBqFbw/Imagen-de-Whats-App-2025-09-14-a-las-15-05-31-c2bdb515.jpg",
+                    "https://i.postimg.cc/vHFV9WPN/Imagen-de-Whats-App-2025-09-14-a-las-19-29-04-c6ef4cae.jpg"
+                ],
+                
+                giftMessage: "El mejor regalo es tu presencia, pero si deseas obsequiarme algo, te agradecería que fuera en efectivo (lluvia de sobres).",
+
+                // --- CONFIGURACIÓN DE WHATSAPP PARA RSVP ---
+                whatsAppNumber: "525536092417",
+                whatsAppMessage: "¡Hola! Me gustaría confirmar mi asistencia para los XV Años de Regina. Nombre(s):",
+                
+                rsvpDeadline: "13 de noviembre, 2025"
+            };
+            // --- FIN DE LA SECCIÓN DE CONFIGURACIÓN ---
+
+            // --- Cargar datos en la página ---
+            const data = xvData;
+            
+            document.title = `Mis XV Años - ${data.quinceaneraName}`;
+            document.getElementById('header-name').textContent = data.quinceaneraName;
+            document.getElementById('header-date').textContent = data.ceremony.date;
+            document.getElementById('event-full-date').textContent = data.ceremony.date;
+            document.getElementById('welcome-message').textContent = data.welcomeMessage;
+            document.getElementById('parents').innerHTML = data.parents;
+            document.getElementById('godparents').innerHTML = data.godparents;
+            
+            document.getElementById('ceremony-place').textContent = data.ceremony.place;
+            document.getElementById('ceremony-time').textContent = data.ceremony.time;
+            document.getElementById('ceremony-map-link').href = data.ceremony.mapLink;
+            
+            document.getElementById('reception-place').textContent = data.reception.place;
+            document.getElementById('reception-time').textContent = data.reception.time;
+            document.getElementById('reception-map-link').href = data.reception.mapLink;
+            
+            document.getElementById('gift-message').textContent = data.giftMessage;
+            
+            document.getElementById('rsvp-deadline').textContent = data.rsvpDeadline;
+            const rsvpURL = `https://wa.me/${data.whatsAppNumber}?text=${encodeURIComponent(data.whatsAppMessage)}`;
+            document.getElementById('rsvp-link').href = rsvpURL;
+
+
+            document.getElementById('footer-name').textContent = data.quinceaneraName;
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // --- Funcionalidad del contador ---
+            const countDownDate = new Date(data.xvDate).getTime();
+            const timerInterval = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = countDownDate - now;
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = days.toString().padStart(2, '0');
+                document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+                document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+                document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+
+                if (distance < 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("countdown-timer").innerHTML = "<div class='text-4xl font-script text-primary'>¡Llegó el gran día!</div>";
+                }
+            }, 1000);
+            
+            // --- Cargar galería de fotos ---
+            const galleryContainer = document.getElementById('photo-gallery-container');
+            if (data.photoGallery && data.photoGallery.length > 0) {
+                data.photoGallery.forEach(photoUrl => {
+                    const imgContainer = document.createElement('div');
+                    imgContainer.className = 'overflow-hidden rounded-lg shadow-lg aspect-w-1 aspect-h-1';
+                    const img = document.createElement('img');
+                    img.src = photoUrl;
+                    img.alt = 'Foto de la galería';
+                    img.className = 'w-full h-full object-cover transform hover:scale-110 transition-transform duration-300';
+                    imgContainer.appendChild(img);
+                    galleryContainer.appendChild(imgContainer);
+                });
+            } else {
+                document.getElementById('galeria').style.display = 'none';
+            }
+
+            // --- Helper function for Google Calendar links ---
+            const generateGoogleCalendarLink = (event, quinceaneraName) => {
+                const title = `XV Años de ${quinceaneraName} - ${event === xvData.ceremony ? 'Ceremonia' : 'Recepción'}`;
+                const description = `Estás invitado a la ${event === xvData.ceremony ? 'ceremonia' : 'recepción'} de los XV Años de ${quinceaneraName} en ${event.place}.`;
+                const location = `${event.place}, ${event.address}`;
+
+                const startDate = new Date(event.dateTime);
+                const endDate = new Date(startDate.getTime() + event.durationHours * 60 * 60 * 1000);
+
+                const formatDate = (date) => date.toISOString().replace(/-|:|\.\d{3}/g, '');
+
+                const startDateStr = formatDate(startDate);
+                const endDateStr = formatDate(endDate);
+                
+                const url = new URL('https://www.google.com/calendar/render');
+                url.searchParams.append('action', 'TEMPLATE');
+                url.searchParams.append('text', title);
+                url.searchParams.append('dates', `${startDateStr}/${endDateStr}`);
+                url.searchParams.append('details', description);
+                url.searchParams.append('location', location);
+                
+                return url.toString();
+            };
+
+            // --- Set calendar links ---
+            document.getElementById('main-calendar-link').href = generateGoogleCalendarLink(data.ceremony, data.quinceaneraName);
+
+            // --- Control de Música y Sobre ---
+            const music = document.getElementById('background-music');
+            const musicToggle = document.getElementById('music-toggle');
+            const envelope = document.getElementById('envelope-container');
+            const invitationContent = document.getElementById('invitation-content');
+            let isPlaying = false;
+            
+            const playIcon = feather.icons['volume-2'].toSvg({ color: '#ffffff', 'stroke-width': 2 });
+            const pauseIcon = feather.icons['volume-x'].toSvg({ color: '#ffffff', 'stroke-width': 2 });
+            musicToggle.innerHTML = pauseIcon;
+
+            function toggleMusic() {
+                if (isPlaying) {
+                    music.pause();
+                    musicToggle.innerHTML = pauseIcon;
+                } else {
+                    music.play();
+                    musicToggle.innerHTML = playIcon;
+                }
+                isPlaying = !isPlaying;
+            }
+            
+            // --- Animación de pétalos ---
+            const canvas = document.getElementById('petals-canvas');
+            let ctx, particlesArray, mouse;
+
+            function startAnimations() {
+                if (!canvas) return;
+                ctx = canvas.getContext('2d');
+                particlesArray = [];
+                mouse = { x: null, y: null, radius: 150 };
+                setupCanvas();
+                animateParticles();
+                
+                window.addEventListener('resize', setupCanvas);
+
+                window.addEventListener('mousemove', (event) => {
+                    mouse.x = event.x;
+                    mouse.y = event.y;
+                });
+
+                 window.addEventListener('mouseout', () => {
+                    mouse.x = null;
+                    mouse.y = null;
+                });
+            }
+            
+            function setupCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = document.body.scrollHeight;
+                initParticles();
+            }
+
+            class Petal {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 20 + 15;
+                    this.speedY = Math.random() * 1.5 + 1;
+                    this.speedX = Math.random() * 0.5 - 0.25;
+                    this.angle = Math.random() * Math.PI * 2;
+                    this.rotationSpeed = (Math.random() - 0.5) * 0.02;
+                    this.color = `rgba(220, 38, 38, ${Math.random() * 0.4 + 0.3})`; // Tonos de rojo
+                }
+                draw() {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.angle);
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.quadraticCurveTo(this.size, this.size / 2, 0, this.size * 2);
+                    ctx.quadraticCurveTo(-this.size, this.size / 2, 0, 0);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX;
+                    this.angle += this.rotationSpeed;
+
+                    if (this.y > canvas.height + this.size) {
+                        this.y = 0 - this.size;
+                        this.x = Math.random() * canvas.width;
+                    }
+
+                    if (mouse.x != null) {
+                        let dx = mouse.x - this.x;
+                        let dy = mouse.y - this.y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance < mouse.radius) {
+                            const force = (mouse.radius - distance) / mouse.radius;
+                            this.x -= (dx / distance) * force * 2;
+                            this.y -= (dy / distance) * force * 2;
+                        }
+                    }
+                    this.draw();
+                }
+            }
+
+            function initParticles() {
+                particlesArray = [];
+                let numberOfParticles = Math.floor((canvas.width * canvas.height) / 9000);
+                for (let i = 0; i < numberOfParticles; i++) {
+                    particlesArray.push(new Petal());
+                }
+            }
+
+            function animateParticles() {
+                if(!ctx) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particlesArray.length; i++) {
+                    particlesArray[i].update();
+                }
+                requestAnimationFrame(animateParticles);
+            }
+            
+            envelope.addEventListener('click', function() {
+                envelope.classList.add('open');
+                invitationContent.classList.add('visible');
+                
+                setTimeout(() => {
+                    startAnimations();
+                    envelope.style.display = 'none';
+                }, 1500); // Ocultar el sobre y empezar animación
+                
+                music.play().then(() => {
+                    isPlaying = true;
+                    musicToggle.innerHTML = playIcon;
+                }).catch(error => console.log("Error al reproducir música"));
+
+            });
+
+            musicToggle.addEventListener('click', toggleMusic);
+
+            // --- Animaciones de entrada ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+            // --- Activar íconos ---
+            feather.replace({
+                color: '#be185d',
+                'stroke-width': 1.5
+            });
+        });
+    </script>
+
+</body>
+</html>
+
+
